@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! 🎂 Blocky Birthday Mashup</title>
+  <meta name="description" content="A chaotic Minecraft x Roblox birthday celebration. Spike the volleyball to blow out the candles!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --mc-dirt: #8B6914;
+      --mc-dirt-dark: #6B4F10;
+      --mc-grass: #5D9E3C;
+      --mc-grass-light: #7BC74D;
+      --mc-stone: #7F7F7F;
+      --mc-stone-dark: #5A5A5A;
+      --roblox-red: #E2231A;
+      --roblox-blue: #0066FF;
+      --roblox-yellow: #FFCC00;
+      --roblox-dark: #1A1A2E;
+      --roblox-panel: #232336;
+      --hotbar-bg: rgba(50, 50, 50, 0.82);
+      --hotbar-border: #8B8B8B;
+      --hotbar-slot: rgba(0, 0, 0, 0.45);
+      --font-pixel: 'Press Start 2P', monospace;
+      --glow-green: #39FF14;
+      --glow-gold: #FFD700;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-pixel);
+      background-color: var(--roblox-dark);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ===== MINECRAFT GRID BACKGROUND ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        /* grass layer top */
+        linear-gradient(180deg,
+          var(--mc-grass) 0%, var(--mc-grass) 8%,
+          var(--mc-dirt) 8%, var(--mc-dirt) 100%
+        );
+      opacity: 0.12;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* ===== PIXEL NOISE OVERLAY ===== */
+    .pixel-noise {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .scene {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 800px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px 120px;
+    }
+
+    /* ===== TITLE AREA ===== */
+    .title-block {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .title-block h1 {
+      font-size: clamp(14px, 4vw, 28px);
+      line-height: 1.6;
+      color: var(--roblox-yellow);
+      text-shadow:
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        0 0 20px rgba(255, 204, 0, 0.3);
+      letter-spacing: 1px;
+      animation: titlePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .subtitle {
+      font-size: clamp(8px, 2vw, 12px);
+      color: #aaa;
+      margin-top: 12px;
+      line-height: 1.8;
+    }
+
+    #main-text {
+      transition: all 0.3s ease;
+    }
+
+    .boom-text {
+      animation: boomShake 0.6s ease-out;
+      color: var(--glow-green) !important;
+      text-shadow:
+        3px 3px 0 #000,
+        0 0 30px rgba(57, 255, 20, 0.5),
+        0 0 60px rgba(57, 255, 20, 0.3) !important;
+    }
+
+    @keyframes boomShake {
+      0% { transform: scale(1.5) rotate(-5deg); }
+      20% { transform: scale(1.3) rotate(5deg); }
+      40% { transform: scale(1.4) rotate(-3deg); }
+      60% { transform: scale(1.2) rotate(2deg); }
+      80% { transform: scale(1.1) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* ===== CAKE AREA ===== */
+    .cake-zone {
+      position: relative;
+      width: 300px;
+      height: 320px;
+      margin: 30px auto 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* CSS Cake */
+    .cake {
+      position: relative;
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Candles row */
+    .candles {
+      display: flex;
+      gap: 24px;
+      margin-bottom: -4px;
+      z-index: 2;
+    }
+
+    .candle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flame {
+      width: 12px;
+      height: 18px;
+      background: radial-gradient(ellipse at bottom, var(--roblox-yellow) 0%, #ff6600 60%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: flicker 0.4s ease-in-out infinite alternate;
+      margin-bottom: 2px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .flame.out {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+    }
+
+    /* Smoke puff */
+    .smoke {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(180, 180, 180, 0.6);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.puff {
+      animation: smokePuff 1s ease-out forwards;
+    }
+
+    @keyframes smokePuff {
+      0% { opacity: 0.7; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-40px) scale(2.5); }
+    }
+
+    @keyframes flicker {
+      0% { transform: scaleY(1) scaleX(1); opacity: 1; }
+      50% { transform: scaleY(1.15) scaleX(0.9); opacity: 0.85; }
+      100% { transform: scaleY(0.95) scaleX(1.05); opacity: 1; }
+    }
+
+    .flame-glow {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, rgba(255, 170, 0, 0.4), transparent 70%);
+      border-radius: 50%;
+      top: -6px;
+      left: -4px;
+      animation: flicker 0.4s ease-in-out infinite alternate;
+      transition: opacity 0.15s ease;
+    }
+
+    .flame.out ~ .flame-glow,
+    .flame.out + .flame-glow {
+      opacity: 0;
+    }
+
+    .candle-stick {
+      width: 8px;
+      height: 30px;
+      background: repeating-linear-gradient(
+        180deg,
+        #ff6b6b 0px, #ff6b6b 5px,
+        #fff 5px, #fff 10px
+      );
+      border-radius: 2px;
+    }
+
+    /* Cake tiers */
+    .cake-top {
+      width: 180px;
+      height: 24px;
+      background: linear-gradient(180deg, #FF85A1 0%, #E05580 100%);
+      border: 3px solid #333;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      position: relative;
+    }
+
+    /* Frosting drip */
+    .cake-top::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 10%;
+      width: 80%;
+      height: 14px;
+      background:
+        radial-gradient(ellipse 18px 12px at 10% 0%, #FF85A1 70%, transparent 71%),
+        radial-gradient(ellipse 22px 14px at 30% 0%, #FF85A1 70%, transparent 71%),
+        radial-gradient(ellipse 16px 10px at 55% 0%, #FF85A1 70%, transparent 71%),
+        radial-gradient(ellipse 20px 12px at 80% 0%, #FF85A1 70%, transparent 71%);
+      z-index: 1;
+    }
+
+    .cake-body {
+      width: 200px;
+      height: 70px;
+      background: repeating-linear-gradient(
+        180deg,
+        #D2691E 0px, #D2691E 14px,
+        #F5DEB3 14px, #F5DEB3 18px,
+        #8B4513 18px, #8B4513 32px,
+        #F5DEB3 32px, #F5DEB3 36px
+      );
+      border: 3px solid #333;
+      border-radius: 0 0 8px 8px;
+      position: relative;
+    }
+
+    /* Sprinkles via box shadows */
+    .cake-body::before {
+      content: '';
+      position: absolute;
+      top: 4px; left: 12px;
+      width: 4px; height: 4px;
+      border-radius: 1px;
+      background: #39FF14;
+      box-shadow:
+        18px 6px 0 #FF1493,
+        40px 2px 0 var(--roblox-yellow),
+        60px 8px 0 #00BFFF,
+        82px 3px 0 #FF6347,
+        100px 7px 0 #39FF14,
+        120px 2px 0 #FF1493,
+        140px 6px 0 var(--roblox-yellow),
+        158px 4px 0 #00BFFF,
+        10px 20px 0 #FF6347,
+        30px 18px 0 #00BFFF,
+        55px 22px 0 #39FF14,
+        75px 16px 0 var(--roblox-yellow),
+        95px 21px 0 #FF1493,
+        115px 17px 0 #FF6347,
+        135px 22px 0 #00BFFF,
+        155px 19px 0 #39FF14;
+    }
+
+    /* Cake plate */
+    .cake-plate {
+      width: 230px;
+      height: 12px;
+      background: linear-gradient(180deg, #ddd 0%, #aaa 100%);
+      border: 2px solid #555;
+      border-radius: 0 0 6px 6px;
+      margin-top: -2px;
+    }
+
+    /* ===== VOLLEYBALL ===== */
+    .volleyball-container {
+      position: fixed;
+      bottom: 140px;
+      right: 40px;
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .volleyball-container:hover {
+      transform: scale(1.15) rotate(-8deg);
+    }
+
+    .volleyball-container:active {
+      transform: scale(0.95);
+    }
+
+    .volleyball-btn {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 4px solid #333;
+      background: radial-gradient(circle at 35% 35%, #fff 0%, #e8e8e8 40%, #ccc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      box-shadow:
+        0 4px 15px rgba(0,0,0,0.4),
+        inset 0 -3px 6px rgba(0,0,0,0.15),
+        0 0 25px rgba(255, 204, 0, 0.15);
+      position: relative;
+      animation: volleyballBob 2s ease-in-out infinite;
+    }
+
+    .volleyball-btn::after {
+      content: 'SPIKE!';
+      position: absolute;
+      bottom: -28px;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      color: var(--roblox-yellow);
+      text-shadow: 1px 1px 0 #000;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      animation: spikeFlash 1.5s ease-in-out infinite;
+    }
+
+    @keyframes spikeFlash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    @keyframes volleyballBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Flying volleyball */
+    .volleyball-flying {
+      position: fixed;
+      z-index: 100;
+      font-size: 52px;
+      pointer-events: none;
+      filter: drop-shadow(0 0 15px rgba(255,204,0,0.5));
+    }
+
+    .volleyball-flying.animate {
+      animation: spikeArc 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* The arc animation is set dynamically via JS */
+
+    .volleyball-container.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0);
+      transition: all 0.3s ease;
+    }
+
+    /* ===== IMPACT FLASH ===== */
+    .impact-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.9), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .impact-flash.flash {
+      animation: flashBang 0.35s ease-out forwards;
+    }
+
+    @keyframes flashBang {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* ===== SCREEN SHAKE ===== */
+    .shake {
+      animation: screenShake 0.5s ease-out;
+    }
+
+    @keyframes screenShake {
+      0% { transform: translate(0, 0); }
+      10% { transform: translate(-8px, -5px); }
+      20% { transform: translate(7px, 6px); }
+      30% { transform: translate(-6px, 3px); }
+      40% { transform: translate(5px, -4px); }
+      50% { transform: translate(-3px, 5px); }
+      60% { transform: translate(4px, -2px); }
+      70% { transform: translate(-2px, 3px); }
+      80% { transform: translate(1px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* ===== CONFETTI ===== */
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      pointer-events: none;
+    }
+
+    /* ===== INVENTORY HOTBAR ===== */
+    .hotbar-wrapper {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+    }
+
+    .hotbar {
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      background: var(--hotbar-bg);
+      border: 4px solid var(--hotbar-border);
+      border-radius: 4px;
+      box-shadow:
+        inset 0 0 10px rgba(0,0,0,0.5),
+        0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .hotbar-slot {
+      width: 52px;
+      height: 52px;
+      background: var(--hotbar-slot);
+      border: 2px solid #555;
+      border-top-color: #6a6a6a;
+      border-left-color: #6a6a6a;
+      border-right-color: #3a3a3a;
+      border-bottom-color: #3a3a3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.1s ease;
+      user-select: none;
+    }
+
+    .hotbar-slot:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--roblox-yellow);
+      box-shadow: inset 0 0 12px rgba(255, 204, 0, 0.15);
+    }
+
+    .hotbar-slot:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hotbar-slot.active {
+      border-color: #fff;
+      box-shadow:
+        0 0 0 2px var(--roblox-yellow),
+        inset 0 0 15px rgba(255, 204, 0, 0.2);
+    }
+
+    .hotbar-slot .slot-number {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-family: var(--font-pixel);
+      font-size: 7px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .hotbar-slot .slot-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a2e;
+      border: 2px solid #555;
+      padding: 4px 8px;
+      font-family: var(--font-pixel);
+      font-size: 7px;
+      color: #fff;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      border-radius: 2px;
+    }
+
+    .hotbar-slot:hover .slot-tooltip {
+      opacity: 1;
+    }
+
+    /* ===== MODAL OVERLAY ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: var(--roblox-panel);
+      border: 4px solid var(--hotbar-border);
+      border-radius: 4px;
+      padding: 32px 40px;
+      max-width: 460px;
+      width: 90%;
+      text-align: center;
+      transform: scale(0.8);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow:
+        0 0 40px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .modal-overlay.visible .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+      animation: iconBounce 0.5s ease-out;
+    }
+
+    @keyframes iconBounce {
+      0% { transform: scale(0) rotate(-20deg); }
+      60% { transform: scale(1.2) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .modal-text {
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      line-height: 2;
+      color: #e0e0e0;
+      margin-bottom: 24px;
+    }
+
+    .modal-close {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      padding: 10px 28px;
+      background: var(--roblox-red);
+      color: #fff;
+      border: 3px solid #333;
+      border-bottom-color: #8B0000;
+      border-right-color: #8B0000;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .modal-close:hover {
+      background: #ff3b30;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(226, 35, 26, 0.4);
+    }
+
+    .modal-close:active {
+      transform: translateY(1px);
+      border-bottom-color: #333;
+    }
+
+    /* ===== XP BAR (Decorative) ===== */
+    .xp-bar-container {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .xp-bar {
+      width: 200px;
+      height: 6px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid #555;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--glow-green) 0%, #7FFF00 100%);
+      transition: width 1.5s ease-out;
+      box-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+    }
+
+    .xp-label {
+      font-family: var(--font-pixel);
+      font-size: 7px;
+      color: var(--glow-green);
+      text-shadow: 0 0 6px rgba(57, 255, 20, 0.3);
+    }
+
+    /* ===== PARTICLES (ambient) ===== */
+    .particle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--glow-green);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 1px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      position: fixed;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      font-family: var(--font-pixel);
+      font-size: 7px;
+      color: rgba(255, 255, 255, 0.25);
+      text-align: center;
+      white-space: nowrap;
+      letter-spacing: 1px;
+    }
+
+    /* ===== POST-SPIKE EXTRAS ===== */
+    .age-badge {
+      display: none;
+      margin-top: 16px;
+      font-size: 52px;
+      animation: badgePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .age-badge.show {
+      display: block;
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* ===== ROBLOX-STYLE HEADER BAR ===== */
+    .roblox-bar {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(35, 35, 54, 0.9);
+      border-bottom: 3px solid #444;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .roblox-bar .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .roblox-bar .roblox-logo {
+      font-size: 10px;
+      color: var(--roblox-red);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .roblox-bar .bar-status {
+      font-size: 7px;
+      color: var(--glow-green);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .roblox-bar .bar-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--glow-green);
+      box-shadow: 0 0 6px var(--glow-green);
+      display: inline-block;
+    }
+
+    .roblox-bar .robux-count {
+      font-size: 8px;
+      color: var(--glow-gold);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ===== HEARTS (HP bar decoration) ===== */
+    .hearts {
+      display: flex;
+      gap: 4px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .heart {
+      font-size: 16px;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    .heart:nth-child(2) { animation-delay: 0.15s; }
+    .heart:nth-child(3) { animation-delay: 0.3s; }
+    .heart:nth-child(4) { animation-delay: 0.45s; }
+    .heart:nth-child(5) { animation-delay: 0.6s; }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .hotbar-slot {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+
+      .hotbar-slot .slot-number { font-size: 6px; }
+
+      .volleyball-container {
+        right: 16px;
+        bottom: 120px;
+      }
+
+      .volleyball-btn {
+        width: 64px;
+        height: 64px;
+        font-size: 34px;
+      }
+
+      .cake-zone {
+        width: 250px;
+        height: 280px;
+      }
+
+      .cake-body { width: 160px; height: 56px; }
+      .cake-top { width: 144px; height: 20px; }
+      .cake-plate { width: 190px; }
+
+      .modal-box { padding: 24px 20px; }
+      .modal-text { font-size: 9px; }
+
+      .xp-bar { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Pixel noise overlay -->
+  <div class="pixel-noise"></div>
+
+  <!-- Impact flash -->
+  <div class="impact-flash" id="impactFlash"></div>
+
+  <!-- Confetti canvas -->
+  <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+  <!-- Main scene -->
+  <div class="scene" id="scene">
+
+    <!-- Roblox-style top bar -->
+    <div class="roblox-bar">
+      <div class="bar-left">
+        <span class="roblox-logo">15TH BDAY</span>
+      </div>
+      <div class="bar-status">ONLINE</div>
+      <div class="robux-count">💎 ∞</div>
+    </div>
+
+    <!-- Title -->
+    <div class="title-block">
+      <h1 id="main-text">Happy Birthday Abhinav! 🎉<br>Spike the ball to blow out the candles!</h1>
+      <div class="subtitle" id="subtitle">15 years of chaos. Lets celebrate?!</div>
+      <div class="hearts" id="hearts">
+        <span class="heart">❤️</span>
+        <span class="heart">❤️</span>
+        <span class="heart">❤️</span>
+        <span class="heart">❤️</span>
+        <span class="heart">❤️</span>
+      </div>
+    </div>
+
+    <!-- Cake area -->
+    <div class="cake-zone" id="cakeZone">
+      <div class="cake" id="cake">
+        <div class="candles" id="candles">
+          <div class="candle">
+            <div class="flame" id="flame1"></div>
+            <div class="flame-glow" id="glow1"></div>
+            <div class="candle-stick"></div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame2"></div>
+            <div class="flame-glow" id="glow2"></div>
+            <div class="candle-stick"></div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame3"></div>
+            <div class="flame-glow" id="glow3"></div>
+            <div class="candle-stick"></div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame4"></div>
+            <div class="flame-glow" id="glow4"></div>
+            <div class="candle-stick"></div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame5"></div>
+            <div class="flame-glow" id="glow5"></div>
+            <div class="candle-stick"></div>
+          </div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-body"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <div class="age-badge" id="ageBadge">🎊</div>
+    </div>
+  </div>
+
+  <!-- Volleyball trigger -->
+  <div class="volleyball-container" id="volleyballContainer" title="Click to spike!">
+    <div class="volleyball-btn" id="volleyballBtn">🏐</div>
+  </div>
+
+  <!-- XP Bar -->
+  <div class="xp-bar-container">
+    <span class="xp-label">LVL BDAY</span>
+    <div class="xp-bar">
+      <div class="xp-fill" id="xpFill"></div>
+    </div>
+    <span class="xp-label" id="xpPercent">0%</span>
+  </div>
+
+  <!-- Hotbar -->
+  <div class="hotbar-wrapper">
+    <div class="hotbar" id="hotbar">
+      <div class="hotbar-slot" id="slot1" data-slot="1" data-icon="🍰" data-msg="nga thought I would forget. Happy birthday!">
+        <span class="slot-number">1</span>
+        <span class="slot-tooltip">Piece of Cake</span>
+        🍰
+      </div>
+      <div class="hotbar-slot" id="slot2" data-slot="2" data-icon="🏎️" data-msg="Enjoy your day and I hope u don't get slimed by Bowie Knife99 in FH6 😭">
+        <span class="slot-number">2</span>
+        <span class="slot-tooltip">Steering Wheel</span>
+        🏎️
+      </div>
+      <div class="hotbar-slot" id="slot3" data-slot="3" data-icon="🟫" data-msg="May u hit all your shots with the mace and leave your enemies questioning their place. (ik i cooked with the poem ahh) ">
+        <span class="slot-number">3</span>
+        <span class="slot-tooltip">Block</span>
+        🟫
+      </div>
+      <div class="hotbar-slot" id="slot4" data-slot="4" data-icon="🎮" data-msg="May your random teammates have at least 3 functioning brain cells 🙏">
+        <span class="slot-number">4</span>
+        <span class="slot-tooltip">Controller</span>
+        🎮
+      </div>
+      <div class="hotbar-slot" id="slot5" data-slot="5" data-icon="🎵" data-msg="insert sticky tiki phonk and aggressively start vibing *TIKI TIKI TIKI TIKIIII*">
+        <span class="slot-number">5</span>
+        <span class="slot-tooltip">Music</span>
+        🎵
+      </div>
+      <div class="hotbar-slot" id="slot6" data-slot="6" data-icon="🍕" data-msg="Gonna be waiting for the bday treat till we are older and u come to chennai 😔">
+        <span class="slot-number">6</span>
+        <span class="slot-tooltip">Pizza</span>
+        🍕
+      </div>
+      <div class="hotbar-slot" id="slot7" data-slot="7" data-icon="📜" data-msg="Also gl for 10th. May CBSE be merciful and may the examiner accidentally become your biggest glazer or sum shi 🙏🙏🙏">
+        <span class="slot-number">7</span>
+        <span class="slot-tooltip">Scroll</span>
+        📜
+      </div>
+      <div class="hotbar-slot" id="slot8" data-slot="8">
+        <span class="slot-number">8</span>
+      </div>
+      <div class="hotbar-slot" id="slot9" data-slot="9">
+        <span class="slot-number">9</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <span class="modal-icon" id="modalIcon"></span>
+      <p class="modal-text" id="modalText"></p>
+      <button class="modal-close" id="modalClose">OK</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">coded at midnight by Subham &lt;3</div>
+
+  <script>
+    /* ===================================
+       BLOCKY BIRTHDAY MASHUP — JS ENGINE
+       =================================== */
+
+    // State
+    let spiked = false;
+    let activeSlot = null;
+
+    // DOM Refs
+    const mainText = document.getElementById('main-text');
+    const subtitle = document.getElementById('subtitle');
+    const volleyballContainer = document.getElementById('volleyballContainer');
+    const cakeZone = document.getElementById('cakeZone');
+    const scene = document.getElementById('scene');
+    const impactFlash = document.getElementById('impactFlash');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalIcon = document.getElementById('modalIcon');
+    const modalText = document.getElementById('modalText');
+    const modalClose = document.getElementById('modalClose');
+    const xpFill = document.getElementById('xpFill');
+    const xpPercent = document.getElementById('xpPercent');
+    const ageBadge = document.getElementById('ageBadge');
+    const hotbar = document.getElementById('hotbar');
+
+    // ===== XP BAR ANIMATION =====
+    setTimeout(() => {
+      xpFill.style.width = '100%';
+      let progress = 0;
+      const xpInterval = setInterval(() => {
+        progress += 2;
+        if (progress > 100) { progress = 100; clearInterval(xpInterval); }
+        xpPercent.textContent = progress + '%';
+      }, 30);
+    }, 500);
+
+    // ===== AMBIENT PARTICLES =====
+    function spawnAmbientParticle() {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const colors = ['#39FF14', '#FFD700', '#FF1493', '#00BFFF', '#FF6347'];
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = Math.random() * 100 + 'vh';
+      p.style.width = (2 + Math.random() * 4) + 'px';
+      p.style.height = p.style.width;
+      document.body.appendChild(p);
+
+      const dur = 3000 + Math.random() * 4000;
+      p.animate([
+        { opacity: 0, transform: 'translateY(0) scale(0)' },
+        { opacity: 0.6, transform: 'translateY(-30px) scale(1)', offset: 0.3 },
+        { opacity: 0, transform: 'translateY(-80px) scale(0.3)' }
+      ], { duration: dur, easing: 'ease-out' });
+
+      setTimeout(() => p.remove(), dur);
+    }
+    setInterval(spawnAmbientParticle, 800);
+
+    // ===== VOLLEYBALL SPIKE =====
+    volleyballContainer.addEventListener('click', handleSpike);
+
+    function handleSpike() {
+      if (spiked) return;
+      spiked = true;
+
+      // Hide the static volleyball button
+      volleyballContainer.classList.add('hidden');
+
+      // Get positions
+      const btnRect = volleyballContainer.getBoundingClientRect();
+      const cakeRect = cakeZone.getBoundingClientRect();
+
+      const startX = btnRect.left + btnRect.width / 2;
+      const startY = btnRect.top + btnRect.height / 2;
+      const endX = cakeRect.left + cakeRect.width / 2;
+      const endY = cakeRect.top + cakeRect.height / 2;
+
+      // Create flying volleyball
+      const flyball = document.createElement('div');
+      flyball.className = 'volleyball-flying';
+      flyball.textContent = '🏐';
+      flyball.style.left = startX + 'px';
+      flyball.style.top = startY + 'px';
+      document.body.appendChild(flyball);
+
+      // Animate via Web Animations API for precise control
+      const dx = endX - startX;
+      const dy = endY - startY;
+
+      flyball.animate([
+        {
+          transform: 'translate(0, 0) scale(1) rotate(0deg)',
+          offset: 0
+        },
+        {
+          transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 120}px) scale(1.3) rotate(180deg)`,
+          offset: 0.5
+        },
+        {
+          transform: `translate(${dx}px, ${dy}px) scale(0.9) rotate(720deg)`,
+          offset: 1
+        }
+      ], {
+        duration: 600,
+        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        fill: 'forwards'
+      });
+
+      // On impact
+      setTimeout(() => {
+        flyball.remove();
+        triggerImpact();
+      }, 580);
+    }
+
+    function triggerImpact() {
+      // Screen shake
+      scene.classList.add('shake');
+      setTimeout(() => scene.classList.remove('shake'), 500);
+
+      // Flash
+      impactFlash.classList.add('flash');
+      setTimeout(() => impactFlash.classList.remove('flash'), 350);
+
+      // Blow out flames
+      const flames = document.querySelectorAll('.flame');
+      const glows = document.querySelectorAll('.flame-glow');
+
+      flames.forEach((f, i) => {
+        setTimeout(() => {
+          f.classList.add('out');
+          // Create smoke puff
+          const smoke = document.createElement('div');
+          smoke.className = 'smoke';
+          smoke.style.position = 'absolute';
+          const candleEl = f.closest('.candle');
+          candleEl.style.position = 'relative';
+          smoke.style.top = '-10px';
+          smoke.style.left = '50%';
+          smoke.style.transform = 'translateX(-50%)';
+          candleEl.prepend(smoke);
+          requestAnimationFrame(() => smoke.classList.add('puff'));
+          setTimeout(() => smoke.remove(), 1000);
+        }, i * 60);
+      });
+
+      glows.forEach((g, i) => {
+        setTimeout(() => { g.style.opacity = '0'; }, i * 60);
+      });
+
+      // Update text
+      setTimeout(() => {
+        mainText.innerHTML = '💥 BOOM! Happy Birthday twin! 💥';
+        mainText.classList.add('boom-text');
+        subtitle.textContent = '🎊 The candles have been obliterated 🎊';
+        subtitle.style.color = '#39FF14';
+
+        ageBadge.classList.add('show');
+      }, 300);
+
+      // Confetti
+      setTimeout(launchConfetti, 200);
+    }
+
+    // ===== CONFETTI ENGINE =====
+    function launchConfetti() {
+      const canvas = confettiCanvas;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = [
+        '#FF1493', '#39FF14', '#FFD700', '#00BFFF',
+        '#FF6347', '#FF69B4', '#7B68EE', '#FFA500',
+        '#E2231A', '#0066FF', '#FFCC00'
+      ];
+
+      // Create particles
+      for (let i = 0; i < 200; i++) {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 18,
+          vy: -Math.random() * 20 - 5,
+          w: 6 + Math.random() * 8,
+          h: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+          gravity: 0.25 + Math.random() * 0.15,
+          friction: 0.99,
+          life: 1
+        });
+      }
+
+      let frame = 0;
+      const maxFrames = 200;
+
+      function drawConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => {
+          p.vy += p.gravity;
+          p.vx *= p.friction;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotSpeed;
+          p.life -= 0.003;
+
+          if (p.life <= 0) return;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        frame++;
+        if (frame < maxFrames) {
+          requestAnimationFrame(drawConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      drawConfetti();
+
+      // Fire additional bursts
+      setTimeout(() => fireConfettiBurst(canvas, ctx, particles, colors), 400);
+      setTimeout(() => fireConfettiBurst(canvas, ctx, particles, colors), 900);
+    }
+
+    function fireConfettiBurst(canvas, ctx, particles, colors) {
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20,
+          vx: (Math.random() - 0.5) * 8,
+          vy: Math.random() * 8 + 2,
+          w: 5 + Math.random() * 7,
+          h: 3 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10,
+          gravity: 0.2 + Math.random() * 0.1,
+          friction: 0.99,
+          life: 1
+        });
+      }
+    }
+
+    // ===== HOTBAR MODAL LOGIC =====
+    document.querySelectorAll('.hotbar-slot').forEach(slot => {
+      slot.addEventListener('click', () => {
+        // Highlight active slot
+        document.querySelectorAll('.hotbar-slot').forEach(s => s.classList.remove('active'));
+        slot.classList.add('active');
+
+        const msg = slot.dataset.msg;
+        const icon = slot.dataset.icon;
+
+        if (msg && icon) {
+          showModal(icon, msg);
+        }
+      });
+    });
+
+    function showModal(icon, text) {
+      modalIcon.textContent = icon;
+      modalText.textContent = text;
+      modalOverlay.classList.add('visible');
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('visible');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // ===== KEYBOARD SUPPORT =====
+    document.addEventListener('keydown', (e) => {
+      // Number keys 1-9 for hotbar
+      const num = parseInt(e.key);
+      if (num >= 1 && num <= 9) {
+        const slot = document.getElementById('slot' + num);
+        if (slot) slot.click();
+      }
+
+      // Escape to close modal
+      if (e.key === 'Escape') closeModal();
+
+      // Space to spike
+      if (e.key === ' ' && !spiked) {
+        e.preventDefault();
+        handleSpike();
+      }
+    });
+
+    // ===== RESIZE HANDLER =====
+    window.addEventListener('resize', () => {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
